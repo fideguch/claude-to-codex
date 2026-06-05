@@ -1,0 +1,25 @@
+# Never commit credentials or session state
+auth.json
+*.auth.json
+auth.backup.json
+.last-bootstrap
+.codex/
+.gatekeeper/
+
+# Local secret files (if a user opts into a file-based key)
+secret*
+*.secret
+.env
+.env.*
+
+# Codex / runtime artifacts
+*.jsonl
+*.last-message
+*-final.txt
+*.log
+
+# OS / editor
+.DS_Store
+node_modules/
+*.tmp
+*.tmp.*

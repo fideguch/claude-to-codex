@@ -1,0 +1,15 @@
+{
+  "//": "Merge into ~/.claude/settings.json under the top-level \"hooks\" key (use the /update-config skill or edit by hand). Reconnects Codex when a Claude Code session starts. It never opens a browser: if it cannot reconnect non-interactively it logs NEEDS_LOGIN to stderr and exits 0, so it never blocks session start. Adjust the absolute path if your skill lives elsewhere.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/skills/claude-to-codex/scripts/codex-bootstrap.sh\" 1>&2 || true"
+          }
+        ]
+      }
+    ]
+  }
+}

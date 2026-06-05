@@ -1,0 +1,9 @@
+{
+  "//": "Add to your project .mcp.json (or Claude Code MCP settings) to expose Codex as an MCP tool. Verified subcommand on codex 0.137.0 is 'mcp-server'. Ensure 'codex login status' == 0 before a client spawns this.",
+  "mcpServers": {
+    "codex": {
+      "command": "codex",
+      "args": ["mcp-server"]
+    }
+  }
+}

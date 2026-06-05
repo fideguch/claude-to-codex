@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  shellcheck-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: ShellCheck
+        run: shellcheck -x scripts/codex-auth.sh scripts/codex-bootstrap.sh scripts/codex-run.sh scripts/lib/common.sh
+
+      - name: Test suite (codex-independent assertions; reconnect scenario skips when codex is absent)
+        run: bash tests/test-scripts.sh
