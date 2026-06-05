@@ -95,7 +95,7 @@ LAST_MSG="$(mktemp "${TMPDIR:-/tmp}/c2c-last.XXXXXX")"
 PROMPT_FILE="$(mktemp "${TMPDIR:-/tmp}/c2c-prompt.XXXXXX")"
 chmod 600 "$PROMPT_FILE" 2>/dev/null || true
 if [ -z "$JSON_LOG" ]; then JSON_LOG="$(mktemp "${TMPDIR:-/tmp}/c2c-log.XXXXXX")"; CLEAN_LOG=1; else CLEAN_LOG=0; fi
-# shellcheck disable=SC2329  # invoked indirectly via the EXIT trap
+# shellcheck disable=SC2317,SC2329  # invoked indirectly via the EXIT trap (SC2317 older / SC2329 newer ShellCheck)
 cleanup() { rm -f "$LAST_MSG" "$PROMPT_FILE"; [ "$CLEAN_LOG" = "1" ] && rm -f "$JSON_LOG"; }
 trap cleanup EXIT
 
