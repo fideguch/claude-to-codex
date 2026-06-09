@@ -146,7 +146,10 @@ c2c_timeout_bin() {
 c2c_run_timed() {
   local secs="$1"; shift
   local flag; flag="$(mktemp "${TMPDIR:-/tmp}/c2c-to.XXXXXX")"
-  "$@" &
+  # `<&0` is REQUIRED: in a non-interactive script (job control off), bash
+  # redirects a backgrounded job's stdin to /dev/null. Without this, a prompt
+  # piped via `c2c_run_timed ... <"$PROMPT_FILE"` never reaches the command.
+  "$@" <&0 &
   local cmd_pid=$!
   (
     waited=0

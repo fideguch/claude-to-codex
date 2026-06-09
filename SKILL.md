@@ -3,7 +3,7 @@ name: claude-to-codex
 description: Delegate coding tasks to the OpenAI Codex CLI (GPT models) as a sub-agent from Claude Code — use for a second opinion, cross-model code review, or running a coding task on a different model. Handles persistent Codex auth and auto-reconnects when login is dropped. Trigger when the user mentions Codex, ChatGPT/GPT for coding, a "second opinion" from another model, cross-checking with OpenAI, or running `codex`.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 0.1.1
   verified-against: codex-cli 0.137.0
 ---
 

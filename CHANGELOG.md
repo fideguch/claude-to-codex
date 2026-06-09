@@ -3,6 +3,21 @@
 All notable changes to **claude-to-codex** are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versions use SemVer.
 
+## [0.1.1] — 2026-06-10
+
+Bug fixes for prompt delivery on macOS (no `timeout`/`gtimeout` binary present,
+so the built-in bash watchdog path is exercised). Verified end-to-end against
+**codex-cli 0.137.0**.
+
+### Fixed
+- `scripts/codex-run.sh` — the non-resume branch assembled `codex exec` argv
+  without the trailing `-` positional, so codex did not read the prompt from
+  stdin and exited with "No prompt provided via stdin". The `-` is now appended
+  in both branches.
+- `scripts/lib/common.sh` (`c2c_run_timed`) — backgrounding the command with
+  `"$@" &` in a non-interactive script rewires its stdin to `/dev/null`, dropping
+  the piped prompt. Now uses `"$@" <&0 &` to inherit the caller's stdin.
+
 ## [0.1.0] — 2026-06-05
 
 Initial release. Verified against **codex-cli 0.137.0**.

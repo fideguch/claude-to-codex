@@ -105,8 +105,9 @@ printf '%s' "$PROMPT" > "$PROMPT_FILE"
 
 # Assemble argv. Verified against codex 0.137.0:
 #   `codex exec` accepts -s/--sandbox and -C/--cd; `codex exec resume` does NOT
-#   (a resumed session keeps its original sandbox/cwd). Resume also needs an
-#   explicit `-` positional to read the follow-up prompt from stdin.
+#   (a resumed session keeps its original sandbox/cwd). BOTH paths need an
+#   explicit `-` positional to read the prompt from stdin — without it, codex
+#   0.137.0 prints "No prompt provided via stdin" and exits 1.
 codex_cmd=(codex exec)
 if [ -n "$RESUME" ]; then
   codex_cmd+=(resume)
@@ -123,6 +124,7 @@ else
   [ -n "$MODEL" ]  && codex_cmd+=(-m "$MODEL")
   [ -n "$CD_DIR" ] && codex_cmd+=(-C "$CD_DIR")
   [ "${C2C_EPHEMERAL:-0}" = "1" ] && codex_cmd+=(--ephemeral)
+  codex_cmd+=(-)   # read the prompt from stdin (PROMPT_FILE); required by codex exec
 fi
 
 if [ "${C2C_DRY_RUN:-0}" = "1" ]; then
